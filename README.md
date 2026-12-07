@@ -1,6 +1,6 @@
 AlphaSeek Mission Control | Interactive replays
 
-1 Drone: mission-20261207T194404Z-7e7ab5, seed 111, partial recording while the simulation runs
+1 Drone: mission-20261207T194404Z-7e7ab5, seed 111, 3/3 targets matched in 268.744 simulation seconds
 3 Drones: Mission 12, seed 111, 3/3 targets matched in 240.188 simulation seconds
 5 Drones: Mission 14, seed 111, 3/3 targets matched in 270.092 simulation seconds
 All three recordings used a byte-identical seed 111 world. The runs span software revisions and are presented as replays.
