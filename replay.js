@@ -70,7 +70,7 @@ function home() {
         h('h2', {}, 'Meccha Chameleon Hide & Seek'),
         h('p', {}, 'Replay the same indoor map with 1, 3 or 5 drones. Follow the search and inspect each drone’s camera, tasks and local map.'),
         h('nav', {class: 'landing-actions', 'aria-label': 'Choose a fleet size'}, actions),
-        byKey.has('1-drone') ? null : h('p', {class: 'hero-note'}, 'The 1-drone recording is being prepared.'))));
+        byKey.get('1-drone')?.partial ? h('p', {class: 'hero-note'}, 'The 1-drone replay currently shows a partial recording.') : null)));
 }
 
 function render() {

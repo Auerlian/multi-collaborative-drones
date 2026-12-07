@@ -1,5 +1,23 @@
 window.alphaSeekReplays = [
   {
+    "run": "mission-20261207T194404Z-7e7ab5",
+    "name": "1 Drone",
+    "when": "Mon 07 Dec, 19:44",
+    "bytes": 279811,
+    "modified": 1796672983.161459,
+    "rooms": 8,
+    "searched": 4,
+    "crashes": 0,
+    "mission_t": 59.24,
+    "targets_total": 3,
+    "targets_found": 0,
+    "targets_matched": 0,
+    "finished": false,
+    "alias": "1-drone",
+    "drones": 1,
+    "partial": true
+  },
+  {
     "run": "mission-20261207T032010Z-8ec211",
     "name": "3 Drones",
     "when": "Mon 07 Dec, 03:20",
