@@ -1,0 +1,12 @@
+.replay-landing{max-width:1080px;margin:clamp(28px,8vw,105px) auto;padding:0 clamp(18px,4vw,38px)}
+.replay-landing .landing-head{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;padding:clamp(22px,5vw,45px);border-radius:18px;background:#fff1ed}
+.landing-kicker{color:#9c3223;font-size:.78rem;font-weight:750;letter-spacing:.06em;margin:0 0 9px}
+.replay-landing h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.05;margin:0}
+.landing-description{font-size:1.08rem;max-width:540px;margin-bottom:0}
+.landing-logo{width:160px;max-width:23%;height:auto}
+.landing-recordings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.landing-card{background:#fff;border:1px solid #e5e0de;border-radius:16px;padding:25px}
+.landing-card h2{font-size:1.85rem;margin:.15em 0;letter-spacing:-.035em}
+.landing-actions{display:flex;flex-wrap:wrap;gap:10px}
+.recorded-replay .dp-actions,.recorded-replay .dp-controls{display:none}
+@media(max-width:700px){.landing-recordings{grid-template-columns:1fr}.landing-logo{display:none}}
