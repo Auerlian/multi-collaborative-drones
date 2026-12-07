@@ -50,20 +50,27 @@ window.fetch = (input, options = {}) => {
 
 function home() {
   document.body.classList.add('home-mode');
-  return h('section', {class:'replay-landing'}, h('div', {class:'landing-head'},
-    h('div', {},
-      h('p', {class:'landing-kicker'}, 'INTELLIGENT ROBOTICS · GROUP 4'),
-      h('h1', {}, 'AlphaSeek Mission Control'),
-      h('p', {class:'landing-description'}, 'Replay a recorded Gazebo mission. Follow the fleet or open a drone to inspect its camera, tasks and local map.')),
-    h('img', {src:'dashboard_assets/uob-logo.svg', alt:'University of Birmingham', class:'landing-logo'})),
-    h('div', {class:'landing-recordings'}, ...recordings.map(m =>
-      h('article', {class:'landing-card'},
-        h('p', {class:'landing-kicker'}, 'SEED 111 · RECORDED MISSION'),
-        h('h2', {}, m.name),
-        h('p', {}, `${m.targets_matched}/${m.targets_total} targets matched · ${m.mission_t.toFixed(1)} sim s · ${m.crashes} crashes`),
-        h('div', {class:'landing-actions'},
-          h('a', {class:'mc-btn primary', href:`#/replay/${m.alias}`}, 'Open replay'),
-          h('a', {class:'mc-btn', href:`#/replay/${m.alias}/drone/drone1`}, 'Open Drone 1'))))));
+  const fleets = [
+    ['1-drone', 'Open 1 Drone'],
+    ['3-drones', 'Open 3 Drones'],
+    ['5-drones', 'Open 5 Drones']
+  ];
+  const actions = fleets.map(([alias, label]) => {
+    const icon = h('span', {class: 'tri', 'aria-hidden': 'true'});
+    return byKey.has(alias)
+      ? h('a', {class: 'launch', href: `#/replay/${alias}`}, icon, label)
+      : h('button', {class: 'launch', type: 'button', disabled: true}, icon, label);
+  });
+  return h('div', {class: 'home replay-landing'},
+    window.MCLive.heading(h('h1', {}, 'Multi-Agent UAV'), 'Collaborative Searching', {home: true}),
+    h('section', {class: 'hero'},
+      h('div', {class: 'hero-art'},
+        h('img', {src: 'dashboard_assets/hero.webp', alt: '', width: 673, height: 389})),
+      h('div', {class: 'hero-copy'},
+        h('h2', {}, 'Meccha Chameleon Hide & Seek'),
+        h('p', {}, 'Replay the same indoor map with 1, 3 or 5 drones. Follow the search and inspect each drone’s camera, tasks and local map.'),
+        h('nav', {class: 'landing-actions', 'aria-label': 'Choose a fleet size'}, actions),
+        byKey.has('1-drone') ? null : h('p', {class: 'hero-note'}, 'The 1-drone recording is being prepared.'))));
 }
 
 function render() {
